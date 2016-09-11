@@ -1,1 +1,1 @@
-I'm a test, lalalala
+This wiki details the usage and features of the _Sonic 2 Clone Driver v2_.
