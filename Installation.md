@@ -1,12 +1,11 @@
-Be sure to [grab a copy of the driver](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases) before you begin.
 ## Setting up the files
 To start, we'll be removing the old sound driver's files:
 
 Begin by deleting the `sound` folder and `s2.sounddriver.asm` file.
 
-In the root folder of your disassembly, extract the contents of the zip file you downloaded from the Releases page, and rename the extracted folder to `sound`.
+Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases), and extract it to the root folder of your disassembly, renaming the extracted folder to `sound`.
 
-Go inside the new folder, and then into the `extra` folder inside that. There you'll find two folders that are of relevance right now - `Build tools` and `Sonic 2 files`.
+Go inside the new `sound` folder, and then into the `extra` folder inside that. There you'll find two folders that are of relevance right now - `Build tools` and `Sonic 2 files`.
 
 `Build tools` contains the source for a new set of - what else - build tools. These are different from the standard disassembly's build tools because they compress part of the sound driver in the Kosinski format. Inside the folder you'll find pre-compiled Windows binaries, and source code for other systems.
 
@@ -27,7 +26,7 @@ Next we'll be replacing the user functions. Find `JmpTo_SoundDriverLoad`, and de
 
 		include "sound/engine/Sonic 2 Clone Driver v2 - Functions.asm"
 
-Finally, we'll replace the sound driver itself, along with all of its music and sound effects. Go to `SoundDriverLoad`, and delete everything from there up until `Mus_Continue`, and its `finishBank` macro. Next, find the line `cnop -Size_of_SEGA_sound, $8000`, and delete everything from there to `Sound70`, again, including its `finishBank` macro.
+Finally, we'll replace the sound driver itself, along with all of its music and sound effects. Go to `SoundDriverLoad`, and delete everything from there up until `Mus_Continue` and its `finishBank` macro. Next, find the line `cnop -Size_of_SEGA_sound, $8000`, and delete everything from there to `Sound70`, again, including its `finishBank` macro.
 
 Where all that code used to be, insert this:
 
