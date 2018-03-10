@@ -7,34 +7,33 @@ Begin by deleting the following:
 * The `build_plus.bat` file
 * The `build_plus.sh` file
 
-Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases), and extract it to the root folder of your disassembly, renaming the extracted folder to `sound`.
+Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases), and extract the `Sonic-2-Clone-Driver-v2` folder in it to your disassembly.
 
-Go inside the new `sound` folder, and then into the `extra` folder inside that. There you'll find two folders that are of relevance right now - `Build tools` and `Sonic 2 files`.
+Go inside the new folder, and then into the `extra` folder inside that. There you'll find two folders that are of relevance right now - `Build tools` and `Sonic 2 files`.
 
-`Build tools` contains the source for a new set of - what else - build tools. These are different from the standard disassembly's build tools because they compress part of the sound driver in the Kosinski format. Inside the folder you'll find pre-compiled Windows binaries, and source code for other systems.
+`Build tools` contains the source for a new set of - what else - build tools. Inside the folder you'll find pre-compiled Windows binaries, and source code for other systems.
 
 For Windows users, just copy `win32` over the `win32` folder in your disassembly's root folder.
 
 For non-Windows users, compile s2p2bin, and replace the copy in the `bin` folder that's in your disassembly's root folder.
 
-`Sonic 2 files` contains a set of files specifically for _Sonic 2_. This includes music, sound effects, and various compatibility settings. Simply extract the contents of the `Sonic 2 files` folder to your `sound` folder.
+`Sonic 2 files` contains a set of files specifically for _Sonic 2_. This includes music, sound effects, and various settings. Simply extract the contents of the `Sonic 2 files` folder to your `Sonic-2-Clone-Driver-v2` folder.
 # Inserting the new driver
-Open `s2.asm` - here, we'll begin integrating the _Sonic 2 Clone Driver v2_ into your hack.
+Open `s2.asm` - here, we'll begin integrating the driver into your hack.
 
 Before the `StartOfRom` label, insert the following:
 
-		include "sound/engine/Sonic 2 Clone Driver v2 - Definitions.asm"
-This will define the macros, music/sound IDs, and other info.
+		include "Sonic-2-Clone-Driver-v2/engine/Definitions.asm"
+This will define the macros, music/sound IDs, and other stuff.
 
 Next we'll be replacing the user functions. Find `JmpTo_SoundDriverLoad`, and delete it, and every subroutine up to (and including), `PlaySoundLocal`. In its place, insert this:
 
-		include "sound/engine/Sonic 2 Clone Driver v2 - Functions.asm"
-
+		include "Sonic-2-Clone-Driver-v2/engine/Functions.asm"
 Finally, we'll replace the sound driver itself, along with all of its music and sound effects. Go to `SoundDriverLoad`, and delete everything from there up until `Mus_Continue` and its `finishBank` macro. Next, find the line `cnop -Size_of_SEGA_sound, $8000`, and delete everything from there to `Sound70`, again, including its `finishBank` macro.
 
 Where all that code used to be, insert this:
 
-		include "sound/engine/Sonic 2 Clone Driver v2.asm"
+		include "Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
 # Making the game use the new driver
 Now we'll be updating the driver interaction to work properly with the new setup.
 
@@ -66,7 +65,7 @@ Lastly, we'll remove some sound ID constants leftover from the old sound driver,
 
 Open `s2.constants.asm`, and find the line `; Music IDs`. From there, delete everything up to `MusID_Unpause =		$7F+$80			; FF`.
 
-Now all that's left is to give the _Sonic 2 Clone Driver v2_ some RAM. As of _v2.7+_, it requires $397 bytes of RAM. _Sonic 2_ has $500 bytes of RAM leftover from _Sonic 1's_ sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
+Now all that's left is to give the driver some RAM. As of _v2.7+_, it requires $397 bytes of RAM. _Sonic 2_ has $500 bytes of RAM leftover from _Sonic 1's_ sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
 # Removing H-Int trickery
 The game has some odd behaviour, where it stalls some operations from V-Int until H-Int. This is supposedly related to a bug in S1's driver, which would cause a crash if H-Int occurred during a certain point of V-Int (the sound driver update).
 
@@ -101,9 +100,9 @@ Next up, go to `PalToCRAM`, and find these lines:
 		movem.l	d0-a6,-(sp)
 		bsr.w	Do_Updates
 		movem.l	(sp)+,d0-a6
-Delete these as well. Now the code for running the code when it's been stalled is gone.
+Delete these as well. Now the code for running the stalled code is gone.
 # Fixing the Sound Tests
-Unlike typical _SMPS_, the _Sonic 2 Clone Driver v2_ has Sound IDs ranging from $00 to $FF. This breaks the Sound Tests, which only use $80 to $FF. We'll be fixing them here.
+Unlike typical _SMPS_, this driver has Sound IDs ranging from $00 to $FF. This breaks the Sound Tests, which only use $80 to $FF. We'll be fixing them here.
 ## Options Menu
 Go to `OptionScreen_Controls`, and find this code:
 
