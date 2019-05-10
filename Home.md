@@ -1,1 +1,3 @@
-This wiki details the usage and features of the _Sonic 2 Clone Driver v2_.
+_This wiki is a work-in-progress. Don't use it._
+
+This wiki details the usage and features of the sound driver.
