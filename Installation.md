@@ -1,13 +1,14 @@
+_This guide targets the latest version of the driver in the repo, not the newest release (v2.7)_
+
 # Setting up the files
 To start, we'll be removing the old sound driver's files:
 
 Begin by deleting the following:
 * The `sound` folder
 * The `s2.sounddriver.asm` file
-* The `build_plus.bat` file
-* The `build_plus.sh` file
 
-Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases), and extract the `Sonic-2-Clone-Driver-v2` folder in it to your disassembly.
+~~Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases), and extract the `Sonic-2-Clone-Driver-v2` folder in it to your disassembly.~~
+For now, download the latest copy of the repo.
 
 Go inside the new folder, and then into the `extra` folder inside that. There you'll find two folders that are of relevance right now - `Build tools` and `Sonic 2 files`.
 
@@ -23,7 +24,7 @@ Open `s2.asm` - here, we'll begin integrating the driver into your hack.
 
 Before the `StartOfRom` label, insert the following:
 
-		include "Sonic-2-Clone-Driver-v2/engine/Definitions.asm"
+		include "Sonic-2-Clone-Driver-v2/Definitions.asm"
 This will define the macros, music/sound IDs, and other stuff.
 
 Next we'll be replacing the user functions. Find `JmpTo_SoundDriverLoad`, and delete it, and every subroutine up to (and including), `PlaySoundLocal`. In its place, insert this:
@@ -65,11 +66,11 @@ Lastly, we'll remove some sound ID constants leftover from the old sound driver,
 
 Open `s2.constants.asm`, and find the line `; Music IDs`. From there, delete everything up to `MusID_Unpause =		$7F+$80			; FF`.
 
-Now all that's left is to give the driver some RAM. As of _v2.7+_, it requires $397 bytes of RAM. _Sonic 2_ has $500 bytes of RAM leftover from _Sonic 1's_ sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
+Now all that's left is to give the driver some RAM. As of now, it requires $395 bytes of RAM. _Sonic 2_ has $500 bytes of RAM leftover from _Sonic 1's_ sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
 # Removing H-Int trickery
 The game has some odd behaviour, where it stalls some operations from V-Int until H-Int. This is supposedly related to a bug in S1's driver, which would cause a crash if H-Int occurred during a certain point of V-Int (the sound driver update).
 
-Anyway, the _Sonic 2 Clone Driver v2_ doesn't have this issue, so this old leftover hack isn't needed.
+Anyway, this driver doesn't have that issue, so this old leftover hack isn't needed.
 
 Open `s2.asm`, and go to `loc_748`. There, find these lines:
 
@@ -166,5 +167,5 @@ Replace them with this:
 Lastly, find and remove this line:
 
 		addi.w	#$80,d0
-# And... done!
-And with that, the _Sonic 2 Clone Driver v2_ is installed into your hack!
+# And... done
+The driver is now installed in your hack.
