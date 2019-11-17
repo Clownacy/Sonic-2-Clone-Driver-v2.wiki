@@ -7,8 +7,7 @@ Begin by deleting the following:
 * The `sound` folder
 * The `s2.sounddriver.asm` file
 
-~~Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases), and extract the `Sonic-2-Clone-Driver-v2` folder in it to your disassembly.~~
-For now, download the latest copy of the repo.
+~~Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases)~~, and extract the `Sonic-2-Clone-Driver-v2` folder in it to your disassembly. [NOTE: For now, download the latest copy of the repo.]
 
 Go inside the new folder, and then into the `extra` folder inside that. There you'll find two folders that are of relevance right now - `Build tools` and `Sonic 2 files`.
 
@@ -67,7 +66,10 @@ Lastly, we'll remove some sound ID constants leftover from the old sound driver,
 Open `s2.constants.asm`, and find the line `; Music IDs`. From there, delete everything up to `MusID_Unpause =		$7F+$80			; FF`.
 
 Now all that's left is to give the driver some RAM. As of now, it requires $395 bytes of RAM. _Sonic 2_ has $500 bytes of RAM leftover from _Sonic 1's_ sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
+
 # Removing H-Int trickery
+[NOTE: This stuff actually comes in handy for preventing H-Int-blocking. Ignore this whole section, I'll need to revisit this at some point.]
+
 The game has some odd behaviour, where it stalls some operations from V-Int until H-Int. This is supposedly related to a bug in S1's driver, which would cause a crash if H-Int occurred during a certain point of V-Int (the sound driver update).
 
 Anyway, this driver doesn't have that issue, so this old leftover hack isn't needed.
