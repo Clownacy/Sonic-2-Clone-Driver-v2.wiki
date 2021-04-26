@@ -1,3 +1,5 @@
+# NOTICE: Please do not do this - it conflicts horribly with the sound engine. For now, DAC samples should only be used by music.
+
 _([Note: Mega PCM's official documentation contains information on this, also.](http://forums.sonicretro.org/index.php?showtopic=29057))_
 
 ---
