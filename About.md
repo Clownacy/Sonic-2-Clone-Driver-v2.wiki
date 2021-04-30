@@ -4,8 +4,8 @@ Note that SMPS 68k drivers such as this one are only really ideal for advanced D
 
 # Feature list
 * Compatibility with the following disassemblies...
-  * Sonic 1 Git disassembly
-  * Sonic 2 Git disassembly
+  * [Sonic 1 Git disassembly](https://github.com/sonicretro/s1disasm/tree/AS) (AS branch)
+  * [Sonic 2 Git disassembly](https://github.com/sonicretro/s2disasm)
   * Sonic 2 Xenowhirl disassembly
 * Drop-in compatibility with songs and sounds from...
   * Sonic 1
@@ -15,7 +15,7 @@ Note that SMPS 68k drivers such as this one are only really ideal for advanced D
   * Sonic Crackers
   * Knuckles' Chaotix
   * Sounds from Sonic CD are supported too, but they need to be modified to not use FM channels 1, 2, or 6
-* SMPS2ASM integration (Flamewing's SMPS2ASM, specifically)
+* SMPS2ASM integration ([Flamewing's SMPS2ASM](https://forums.sonicretro.org/index.php?threads/smps2asm-and-improved-s-k-driver.26876/), specifically)
 * Custom DAC driver
   * Two-channel PCM mixing, allowing DAC SFX to play without overriding the music's own DACs
   * Automatic bank-switching, allowing samples to be arbitrarily located and arbitrarily long
