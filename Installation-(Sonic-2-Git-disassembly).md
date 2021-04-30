@@ -45,13 +45,13 @@ Now we'll fix the music pausing. Find `PauseGame` and replace this:
 		move.b	#MusID_Pause,(Music_to_play).w	; pause music
 ...with this:
 
-		SMPS_PauseMusic
+		SMPS_Pause
 Then replace both instances of this instruction:
 
 		move.b	#MusID_Unpause,(Music_to_play).w
 ...with this:
 
-		SMPS_UnpauseMusic
+		SMPS_Unpause
 There's a third instance of that instruction at `SpecialStage_Unpause`, so be sure to replace that one, too.
 
 There's one small line at the end of `s2.asm` that needs addressing:
