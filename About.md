@@ -1,32 +1,27 @@
-This is a heavily-modified version of Sonic 1's 'SMPS' sound driver. It includes bugfixes, and a collection of features ported from other games, as well as some unique ones.
+The Sonic 2 Clone Driver v2 is a heavily-modified version of Sonic 1's 'SMPS' (AKA 'Sound-Source') sound driver. Its main focus is fixing bugs and providing support for songs and sounds from other games. Some unique features have also been added.
 
-This isn't intended for general use: being an SMPS 68k driver, most of its code runs on the 68k processor during V-Int. This can reduce game performance, making it only ideal for specialised cases where exclusive Z80 DAC playback is absolutely needed. If you just want a bugfixed driver with improved compatibility, use something like [flamewing's driver](http://forums.sonicretro.org/index.php?showtopic=26876) instead.
+Note that SMPS 68k drivers such as this one are only really ideal for advanced DAC usage. If you're not going to make use of DACs beyond playing drums, then I suggest using an SMPS Z80 driver such as [Flamewing's Flamedriver](https://github.com/flamewing/flamedriver).
 
-## Feature list
-### From Sonic 2
-* PSG envelopes and DAC samples
-* SFX-only priority system
-* Correct PAL region playback speed (can selectively be disabled for songs that need to be syncronised)
-* Spin Dash SFX rev support
-* Chemical Plant Zone 'gloop' SFX support
-* Additional sound commands ('mute playing SFX')
-* Four sound queues
-### From Sonic 3/Sonic & Knuckles
-* PSG envelopes and DAC samples
-* 'Delay on overflow' tempo algorithm
-* Restored missing SMPS PSG envelope flags
-* Universal FM voice bank
-* Sign bit of FM voice TL value affects output
-### From Sonic 3D Blast
-* PSG envelopes and DAC samples
-### From Sonic Crackers
-* DAC samples
-### From Knuckles' Chaotix
-* PSG envelopes and PWM samples
-* Support four PWM sound channels
-### Miscellaneous
-* Fixes for numerous bugs in the vanilla driver
-* Enhanced 'Mega PCM' DAC driver - Play (D)PCM samples of any size, from anywhere, up to 26kHz (the Mega Drive's limit)
-* DAC volume control (16 levels)
-* SMPS2ASM integration
-* Support for 255 different sound slots
+# Feature list
+* Compatibility with the following disassemblies...
+  * Sonic 1 Git disassembly
+  * Sonic 2 Git disassembly
+  * Sonic 2 Xenowhirl disassembly
+* Drop-in compatibility with songs and sounds from...
+  * Sonic 1
+  * Sonic 2
+  * Sonic 3 & Knuckles
+  * Sonic 3D Blast
+  * Sonic Crackers
+  * Knuckles' Chaotix
+  * Sounds from Sonic CD are supported too, but they need to be modified to not use FM channels 1, 2, or 6
+* SMPS2ASM integration (Flamewing's SMPS2ASM, specifically)
+* Custom DAC driver
+  * Two-channel PCM mixing, allowing DAC SFX to play without overriding the music's own DACs
+  * Automatic bank-switching, allowing samples to be arbitrarily located and arbitrarily long
+  * Sample pausing and unpausing
+  * Volume control (16 levels)
+* Support for the 32X, allowing songs and SFX to make use of four extra PWM sound channels
+* Music will play at the same speed on PAL and NTSC consoles
+* Many bugfixes
+* Significantly-reduced RAM usage compared to Sonic 1's original sound driver
