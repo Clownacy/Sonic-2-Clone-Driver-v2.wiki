@@ -6,7 +6,6 @@ Note that SMPS 68k drivers such as this one are only really ideal for advanced D
 * Compatibility with the following disassemblies...
   * [Sonic 1 Git disassembly](https://github.com/sonicretro/s1disasm/tree/AS) (AS branch)
   * [Sonic 2 Git disassembly](https://github.com/sonicretro/s2disasm)
-  * Sonic 2 Xenowhirl disassembly
 * Drop-in compatibility with songs and sounds from...
   * Sonic 1
   * Sonic 2
