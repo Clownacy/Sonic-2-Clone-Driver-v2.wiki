@@ -1,1 +1,1 @@
-_This wiki is a work-in-progress. Don't use it._
+_This wiki is a work-in-progress: use with caution._
