@@ -73,7 +73,7 @@ Now delete the sections labelled "Background music", "Sound effects", and "Speci
 Finally, delete the constants `z80_dac3_pitch`, `z80_dac_status`, and `z80_dac_sample`.
 
 # `Variables.asm`
-Open `Variables.asm` and delete everything between these line...
+Open `Variables.asm` and delete everything between these lines...
 ```asm
 ; =================================================================================
 ; From here on, until otherwise stated, all offsets are relative to v_snddriver_ram
