@@ -1,4 +1,4 @@
-First, download [the latest copy of the repo](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/archive/refs/heads/master.zip) and extract it into your disassembly's folder. Make sure everything is extracted to a folder called "Sonic-2-Clone-Driver-v2".
+First, download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases) and extract it into your disassembly's folder. Make sure everything is extracted to a folder called "Sonic-2-Clone-Driver-v2".
 
 Next, delete the `sound` folder and the `s1.sounddriver.asm` file.
 
