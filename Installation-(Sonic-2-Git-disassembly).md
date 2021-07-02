@@ -66,7 +66,7 @@ Open `s2.constants.asm`, and find the line `; Music IDs`. From there, delete eve
 Now all that's left is to give the driver some RAM. As of now, it requires $395 bytes of RAM. _Sonic 2_ has $500 bytes of RAM leftover from _Sonic 1's_ sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
 
 # Removing H-Int trickery
-[NOTE: This stuff actually comes in handy for preventing H-Int-blocking. Ignore this whole section, I'll need to revisit this at some point.]
+**[NOTE: This stuff actually comes in handy for preventing H-Int blocking. Ignore this whole section - I'll need to revisit this at some point.]**
 
 The game has some odd behaviour, where it stalls some operations from V-Int until H-Int. This is supposedly related to a bug in S1's driver, which would cause a crash if H-Int occurred during a certain point of V-Int (the sound driver update).
 
