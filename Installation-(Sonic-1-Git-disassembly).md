@@ -106,4 +106,4 @@ Also replace every instance of this line...
 ```
 
 # Note
-Make sure the `OptimiseSound` variable is set to 0 in your disassembly.
+Make sure the `OptimiseSound` variable is set to 0 in your disassembly, otherwise you will get build errors.
