@@ -105,5 +105,46 @@ Also replace every instance of this line...
 		SMPS_Unpause
 ```
 
+# Fixing the Sound Test
+At the moment, the Sound Test is broken: it can only play a limited range of sounds from ID 80 to CF, even though this driver's sounds range from 00 to FF. We will be correcting this.
+
+To start with, open `sonic.asm` and go to `LevSel_SndTest`. There, delete this code...
+```asm
+		bhs.s	LevSel_Right
+		moveq	#$4F,d0		; if sound test	moves below 0, set to $4F
+```
+...and this code:
+```asm
+		cmpi.w	#$50,d0
+		blo.s	LevSel_Refresh2
+		moveq	#0,d0		; if sound test	moves above $4F, set to	0
+```
+
+This will stop the value from wrapping between 80 and CF, however it will still start at 80 instead of 00. To correct this, go to `LevSel_DrawSnd` and `LevelSelect`, and delete both instances of this line:
+```asm
+		addi.w	#$80,d0
+```
+
+Now the sound IDs will properly start at 00.
+
+One more problem that needs addressing is that, since the sound IDs now begin at 00 instead of 80, the [secret staff roll and credit sequence values](http://info.sonicretro.org/Sonic_the_Hedgehog_(16-bit)/Hidden_content#Staff_roll_and_ending_sequence_from_level_select) need changing. To do this, find this code in `LevelSelect`...
+```asm
+		cmpi.w	#$9F,d0		; is sound $9F being played?
+		beq.s	LevSel_Ending	; if yes, branch
+		cmpi.w	#$9E,d0		; is sound $9E being played?
+		beq.s	LevSel_Credits	; if yes, branch
+```
+...and change `$9F` and `$9E` to `$1F` and `$1E`. If you'd rather that these values remain 9F and 9E, however, then you can ignore this step.
+
+Finally, there's some unneeded code that previously prevented a crash caused by a bug in the original sound driver. This logic is useless now, and should be removed. To do this, simply find and delete this code in `LevelSelect`:
+```asm
+		; This is a workaround for a bug, see Sound_ChkValue for more.
+		; Once you've fixed the bugs there, comment these four instructions out
+		cmpi.w	#bgm__Last+1,d0	; is sound $80-$93 being played?
+		blo.s	LevSel_PlaySnd	; if yes, branch
+		cmpi.w	#sfx__First,d0	; is sound $94-$9F being played?
+		blo.s	LevelSelect	; if yes, branch
+``` 
+
 # Note
 Make sure the `OptimiseSound` variable is set to 0 in your disassembly, otherwise you will get build errors.
