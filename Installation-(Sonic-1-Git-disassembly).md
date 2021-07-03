@@ -86,8 +86,8 @@ Open `Variables.asm` and delete everything between this...
 ; =================================================================================
 ```
 
-# `_incObj/PauseGame.asm`
-Open `_incObj/PauseGame.asm` and replace every instance of this line...
+# `_inc/PauseGame.asm`
+Open `_inc/PauseGame.asm` and replace every instance of this line...
 ```asm
 		move.b	#1,(v_snddriver_ram+f_pause).w ; pause sound driver
 ```
