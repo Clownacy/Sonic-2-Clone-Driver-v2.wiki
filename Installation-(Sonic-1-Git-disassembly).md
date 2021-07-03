@@ -70,7 +70,7 @@ TrackSz:	equ $30
 
 Now delete the sections labelled "Background music", "Sound effects", and "Special sound effects" (also don't miss stuff like `flg__Last`).
 
-Finally, delete the constants `z80_dac3_pitch`, `z80_dac_status`, and `z80_dac_sample`.
+Finally, delete the constants `Size_of_DAC_driver_guess`, `z80_dac3_pitch`, `z80_dac_status`, and `z80_dac_sample`.
 
 # `Variables.asm`
 Open `Variables.asm` and delete everything between this...
