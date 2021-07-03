@@ -15,7 +15,7 @@ For Windows users, just copy `win32` over the `win32` folder in your disassembly
 
 For non-Windows users, compile s2p2bin, and replace the copy in the `bin` folder that's in your disassembly's root folder.
 
-`Sonic 2 files` contains a set of files specifically for _Sonic 2_. This includes music, sound effects, and various settings. Simply extract the contents of the `Sonic 2 files` folder to your `Sonic-2-Clone-Driver-v2` folder.
+`Sonic 2 files` contains a set of files specifically for Sonic 2. This includes music, sound effects, and various settings. Simply extract the contents of the `Sonic 2 files` folder to your `Sonic-2-Clone-Driver-v2` folder.
 # Inserting the new driver
 Open `s2.asm` - here, we'll begin integrating the driver into your hack.
 
@@ -63,7 +63,7 @@ Lastly, we'll remove some sound ID constants leftover from the old sound driver,
 
 Open `s2.constants.asm`, and find the line `; Music IDs`. From there, delete everything up to `MusID_Unpause =		$7F+$80			; FF`.
 
-Now all that's left is to give the driver some RAM. As of now, it requires $395 bytes of RAM. _Sonic 2_ has $500 bytes of RAM leftover from _Sonic 1's_ sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
+Now all that's left is to give the driver some RAM. As of now, it requires $395 bytes of RAM. Sonic 2 has $500 bytes of RAM leftover from Sonic 1's sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
 
 # Removing H-Int trickery
 **[NOTE: This stuff actually comes in handy for preventing H-Int blocking. Ignore this whole section - I'll need to revisit this at some point.]**
@@ -103,7 +103,7 @@ Next up, go to `PalToCRAM`, and find these lines:
 		movem.l	(sp)+,d0-a6
 Delete these as well. Now the code for running the stalled code is gone.
 # Fixing the Sound Tests
-Unlike typical _SMPS_, this driver has Sound IDs ranging from $00 to $FF. This breaks the Sound Tests, which only use $80 to $FF. We'll be fixing them here.
+Unlike typical SMPS, this driver has Sound IDs ranging from $00 to $FF. This breaks the Sound Tests, which only use $80 to $FF. We'll be fixing them here.
 ## Options Menu
 Go to `OptionScreen_Controls`, and find this code:
 
