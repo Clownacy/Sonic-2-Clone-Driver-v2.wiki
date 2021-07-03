@@ -30,7 +30,7 @@ Finally, find and replace every instance of this line...
 ```
 ...with this line:
 ```asm
-		jsr	(SMPS_UpdateDriver).l
+		SMPS_UpdateSoundDriver
 ```
 
 # `Constants.asm`
