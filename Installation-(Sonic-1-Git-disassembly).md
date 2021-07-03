@@ -24,11 +24,11 @@ Now find and delete the `SoundDriverLoad` subroutine, and then remove the line `
 		include "Sonic-2-Clone-Driver-v2/engine/Functions.asm"
 ```
 
-Finally, find and replace every instance of this line...
+Finally, find and delete both instances of this line...
 ```asm
 		jsr	(UpdateMusic).l
 ```
-...with this line:
+...and insert this line under `VBla_Exit`:
 ```asm
 		SMPS_UpdateSoundDriver
 ```
