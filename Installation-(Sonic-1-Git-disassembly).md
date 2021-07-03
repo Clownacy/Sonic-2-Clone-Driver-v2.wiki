@@ -93,7 +93,7 @@ Open `_incObj/PauseGame.asm` and replace every instance of this line...
 ```
 ...with this line:
 ```asm
-		SMPS_PauseSoundDriver
+		SMPS_Pause
 ```
 
 Also replace every instance of this line...
@@ -102,7 +102,7 @@ Also replace every instance of this line...
 ```
 ...with this line:
 ```asm
-		SMPS_UnpauseSoundDriver
+		SMPS_Unpause
 ```
 
 # Note
