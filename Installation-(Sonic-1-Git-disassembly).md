@@ -147,4 +147,4 @@ Finally, there's some unneeded code that previously prevented a crash caused by 
 ``` 
 
 # Note
-Make sure the `OptimiseSound` variable is set to 0 in your disassembly, otherwise you will get build errors.
+If you are using an older version of the disassembly from before March 22 2022, then make sure that the `OptimiseSound` variable is set to 0, otherwise you will get build errors.
