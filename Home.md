@@ -1,1 +1,1 @@
-_This wiki is a work-in-progress: use with caution._
+Here you can find information on installing and using the Sonic 2 Clone Driver v2.
