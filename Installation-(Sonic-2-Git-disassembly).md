@@ -49,7 +49,7 @@ We'll start with actually getting the game to update the sound driver every fram
 
 Now we'll fix the music pausing. Find `PauseGame` and replace this:
 
-		move.b	#MusID_Pause,(Music_to_play).w	; pause music
+		move.b	#MusID_Pause,(Sound_Queue.Music0).w	; pause music
 
 ...with this:
 
@@ -57,7 +57,7 @@ Now we'll fix the music pausing. Find `PauseGame` and replace this:
 
 Then replace both instances of this instruction:
 
-		move.b	#MusID_Unpause,(Music_to_play).w
+		move.b	#MusID_Unpause,(Sound_Queue.Music0).w
 
 ...with this:
 
@@ -67,9 +67,9 @@ There's a third instance of that instruction at `SpecialStage_Unpause`, so be su
 
 There's one small line at the end of `s2.asm` that needs addressing:
 
-		shared word_728C_user,Obj5F_MapUnc_7240,off_3A294,MapRUnc_Sonic,movewZ80CompSize
+		shared movewZ80CompSize
 
-Remove the reference to `movewZ80CompSize`, as that label no longer exists.
+Remove this line, as that label no longer exists.
 
 Finally, we'll be removing the old sound driver relay system. Find `sndDriverInput` and delete it. Then find all calls to it, and remove them. They're all in the V-Int code.
 
