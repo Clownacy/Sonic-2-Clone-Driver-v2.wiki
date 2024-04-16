@@ -1,4 +1,4 @@
-First, download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases) and extract it into your disassembly's folder. Make sure everything is extracted to a folder called "Sonic-2-Clone-Driver-v2".
+First, download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases) and extract the folder into your disassembly's folder. Make sure to rename the extracted folder to just "Sonic-2-Clone-Driver-v2".
 
 Next, delete the `sound` folder and the `s1.sounddriver.asm` file.
 
@@ -19,8 +19,9 @@ SoundDriver:	include "s1.sounddriver.asm"
 		include "Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
 ```
 
-Now find and delete the `SoundDriverLoad` subroutine, and then remove the line `include	"_incObj/sub PlaySound.asm"`. In the place these once were, insert this line:
+Now find and delete the `SoundDriverLoad`/`DACDriverLoad` subroutine, and then remove the line `include	"_incObj/sub PlaySound.asm"`. In the place these once were, insert these lines:
 ```asm
+DACDriverLoad = SoundDriverLoad ; A small shim for compatibility with newer versions of the Git disassembly.
 		include "Sonic-2-Clone-Driver-v2/engine/Functions.asm"
 ```
 
@@ -70,7 +71,7 @@ TrackSz:	equ $30
 
 Now delete the sections labelled "Background music", "Sound effects", and "Special sound effects" (also don't miss stuff like `flg__Last`).
 
-Finally, delete the constants `Size_of_SegaPCM`, `Size_of_DAC_driver_guess`, `z80_dac3_pitch`, `z80_dac_status`, and `z80_dac_sample`.
+Finally, delete the constants `Size_of_SegaPCM`, `Size_of_DAC_driver_guess`, `z80_dac3_pitch`/`z80_dac_timpani_pitch`, `z80_dac_status`, and `z80_dac_sample`.
 
 # `Variables.asm`
 Open `Variables.asm` and delete everything between this...
@@ -89,7 +90,7 @@ Open `Variables.asm` and delete everything between this...
 # `_inc/PauseGame.asm`
 Open `_inc/PauseGame.asm` and replace every instance of this line...
 ```asm
-		move.b	#1,(v_snddriver_ram+f_pause).w ; pause sound driver
+		move.b	#1,(v_snddriver_ram+f_pausemusic).w ; pause sound driver
 ```
 ...with this line:
 ```asm
@@ -98,7 +99,7 @@ Open `_inc/PauseGame.asm` and replace every instance of this line...
 
 Also replace every instance of this line...
 ```asm
-		move.b	#$80,(v_snddriver_ram+f_pause).w ; unpause sound driver
+		move.b	#$80,(v_snddriver_ram+f_pausemusic).w ; unpause sound driver
 ```
 ...with this line:
 ```asm
