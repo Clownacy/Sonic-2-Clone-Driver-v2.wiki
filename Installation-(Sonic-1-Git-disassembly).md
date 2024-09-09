@@ -5,7 +5,7 @@ Next, delete everything in the `sound` folder except for the `music`, `sfx`, and
 Inside `sound/Sonic-2-Clone-Driver-v2/extra`, there is a folder called "Sonic 1 files". Take the files in there, and move them to the `sound` folder.
 
 # `sonic.asm`
-We can now begin modifying the game to support the new driver: open `sonic.asm` and insert this line under `include "Macros.asm"`:
+We can now begin modifying the game to support the new driver: open `sonic.asm` and insert this line above `include "MacroSetup.asm"`:
 ```asm
 	include "sound/Sonic-2-Clone-Driver-v2/Definitions.asm"
 ```
@@ -37,6 +37,23 @@ Finally, find and delete both instances of this line...
 Open `Constants.asm`, and delete the sections labelled "Background music", "Sound effects", and "Special sound effects" (also don't miss stuff like `flg__Last`).
 
 Finally, delete the constants `Size_of_SegaPCM` and `Size_of_DAC_driver_guess`.
+
+# `Variables.asm`
+Open `Variables.asm` and delete this line:
+```asm
+	include "s1.sounddriver.ram.asm"
+```
+
+Next, change the `v_snddriver_ram` declaration from this...
+```asm
+v_snddriver_ram:	SMPS_RAM		; sound driver state
+			ds.b	$40		; unused
+```
+...to this:
+```asm
+v_snddriver_ram:	SMPS_RAM		; sound driver state
+			ds.b	$1BB		; unused
+```
 
 # `_inc/PauseGame.asm`
 Open `_inc/PauseGame.asm` and replace every instance of this line...
