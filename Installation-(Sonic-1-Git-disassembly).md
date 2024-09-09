@@ -1,13 +1,13 @@
-First, download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases) and extract the folder into your disassembly's folder. Make sure to rename the extracted folder to just "Sonic-2-Clone-Driver-v2".
+First, download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/archive/refs/heads/master.zip) and extract the folder into your disassembly's `sound` folder. Make sure to rename the extracted folder to just "Sonic-2-Clone-Driver-v2".
 
-Next, delete the `sound` folder and the `s1.sounddriver.asm` file.
+Next, delete everything in the `sound` folder except for the `music`, `sfx`, and `Sonic-2-Clone-Driver-v2` folders. After that delete the `s1.sounddriver.asm` and `s1.sounddriver.ram.asm` files in the disassembly's main folder.
 
-Inside `Sonic-2-Clone-Driver-v2/extra`, there is a folder called "Sonic 1 files". Take the files in there, and move them to the main `Sonic-2-Clone-Driver-v2` folder.
+Inside `sound/Sonic-2-Clone-Driver-v2/extra`, there is a folder called "Sonic 1 files". Take the files in there, and move them to the `sound` folder.
 
 # `sonic.asm`
 We can now begin modifying the game to support the new driver: open `sonic.asm` and insert this line under `include "Macros.asm"`:
 ```asm
-	include "Sonic-2-Clone-Driver-v2/Definitions.asm"
+	include "sound/Sonic-2-Clone-Driver-v2/Definitions.asm"
 ```
 
 Next, find and replace this line...
@@ -16,13 +16,12 @@ SoundDriver:	include "s1.sounddriver.asm"
 ```
 ...with this line:
 ```asm
-		include "Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
+		include "sound/Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
 ```
 
-Now find and delete the `SoundDriverLoad`/`DACDriverLoad` subroutine, and then remove the line `include	"_incObj/sub PlaySound.asm"`. In the place these once were, insert these lines:
+Now find and delete the `SoundDriverLoad`/`DACDriverLoad` subroutine, and then remove the line `include	"_incObj/sub PlaySound.asm"`. In the place these once were, insert this line:
 ```asm
-DACDriverLoad = SoundDriverLoad ; A small shim for compatibility with newer versions of the Git disassembly.
-		include "Sonic-2-Clone-Driver-v2/engine/Functions.asm"
+		include "sound/Sonic-2-Clone-Driver-v2/engine/Functions.asm"
 ```
 
 Finally, find and delete both instances of this line...
@@ -35,57 +34,9 @@ Finally, find and delete both instances of this line...
 ```
 
 # `Constants.asm`
-Open `Constants.asm`, and delete the section labelled "Sound driver constants". It should look something like this:
-```asm
-TrackPlaybackControl:	equ 0		; All tracks
-TrackVoiceControl:	equ 1		; All tracks
-TrackTempoDivider:	equ 2		; All tracks
-TrackDataPointer:	equ 4		; All tracks (4 bytes)
-TrackTranspose:		equ 8		; FM/PSG only (sometimes written to as a word, to include TrackVolume)
-TrackVolume:		equ 9		; FM/PSG only
-TrackAMSFMSPan:		equ $A		; FM/DAC only
-TrackVoiceIndex:	equ $B		; FM/PSG only
-TrackVolEnvIndex:	equ $C		; PSG only
-TrackStackPointer:	equ $D		; All tracks
-TrackDurationTimeout:	equ $E		; All tracks
-TrackSavedDuration:	equ $F		; All tracks
-TrackSavedDAC:		equ $10		; DAC only
-TrackFreq:		equ $10		; FM/PSG only (2 bytes)
-TrackNoteTimeout:	equ $12		; FM/PSG only
-TrackNoteTimeoutMaster:equ $13		; FM/PSG only
-TrackModulationPtr:	equ $14		; FM/PSG only (4 bytes)
-TrackModulationWait:	equ $18		; FM/PSG only
-TrackModulationSpeed:	equ $19		; FM/PSG only
-TrackModulationDelta:	equ $1A		; FM/PSG only
-TrackModulationSteps:	equ $1B		; FM/PSG only
-TrackModulationVal:	equ $1C		; FM/PSG only (2 bytes)
-TrackDetune:		equ $1E		; FM/PSG only
-TrackPSGNoise:		equ $1F		; PSG only
-TrackFeedbackAlgo:	equ $1F		; FM only
-TrackVoicePtr:		equ $20		; FM SFX only (4 bytes)
-TrackLoopCounters:	equ $24		; All tracks (multiple bytes)
-TrackGoSubStack:	equ TrackSz	; All tracks (multiple bytes. This constant won't get to be used because of an optimisation that just uses zTrackSz)
+Open `Constants.asm`, and delete the sections labelled "Background music", "Sound effects", and "Special sound effects" (also don't miss stuff like `flg__Last`).
 
-TrackSz:	equ $30
-```
-
-Now delete the sections labelled "Background music", "Sound effects", and "Special sound effects" (also don't miss stuff like `flg__Last`).
-
-Finally, delete the constants `Size_of_SegaPCM`, `Size_of_DAC_driver_guess`, `z80_dac3_pitch`/`z80_dac_timpani_pitch`, `z80_dac_status`, and `z80_dac_sample`.
-
-# `Variables.asm`
-Open `Variables.asm` and delete everything between this...
-```asm
-; =================================================================================
-; From here on, until otherwise stated, all offsets are relative to v_snddriver_ram
-; =================================================================================
-```
-...and this:
-```asm
-; =================================================================================
-; From here on, no longer relative to sound driver RAM
-; =================================================================================
-```
+Finally, delete the constants `Size_of_SegaPCM` and `Size_of_DAC_driver_guess`.
 
 # `_inc/PauseGame.asm`
 Open `_inc/PauseGame.asm` and replace every instance of this line...
@@ -139,13 +90,10 @@ One more problem that needs addressing is that, since the sound IDs now begin at
 
 Finally, there's some unneeded code that previously prevented a crash caused by a bug in the original sound driver. This logic is useless now, and should be removed. To do this, simply find and delete this code in `LevelSelect`:
 ```asm
-		; This is a workaround for a bug, see Sound_ChkValue for more.
+		; This is a workaround for a bug, see PlaySoundID for more.
 		; Once you've fixed the bugs there, comment these four instructions out
 		cmpi.w	#bgm__Last+1,d0	; is sound $80-$93 being played?
 		blo.s	LevSel_PlaySnd	; if yes, branch
 		cmpi.w	#sfx__First,d0	; is sound $94-$9F being played?
 		blo.s	LevelSelect	; if yes, branch
 ``` 
-
-# Note
-If you are using an older version of the disassembly from before March 22 2022, then make sure that the `OptimiseSound` variable is set to 0, otherwise you will get build errors.
