@@ -28,9 +28,18 @@ Finally, find and delete both instances of this line...
 ```asm
 		jsr	(UpdateMusic).l
 ```
-...and insert this line under `VBla_Exit`:
+...insert this line under `VBla_Exit`...
 ```asm
 		SMPS_UpdateSoundDriver
+```
+...and, at `VBla_08`, replace these two lines...
+```asm
+		addq.l	#4,sp
+		bra.w	VBla_Exit
+```
+...with this:
+```asm
+		rts
 ```
 
 # `Constants.asm`
