@@ -5,9 +5,9 @@ Begin by deleting the following:
 - The `sound` folder
 - The `s2.sounddriver.asm` file
 
-Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/releases), extract the `Sonic-2-Clone-Driver-v2-XXXX` folder in it to your disassembly, and rename it to `Sonic-2-Clone-Driver-v2`.
+Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/archive/refs/heads/master.zip), extract the `Sonic-2-Clone-Driver-v2-XXXX` folder in it, rename it to `Sonic-2-Clone-Driver-v2`, and move it to your disassembly's `sound` folder.
 
-Go inside this new folder, and then into the `extra` folder inside that. There you'll find the folder `Sonic 2 files`, which contains a set of files specifically for Sonic 2. This includes music, sound effects, and various settings. Simply extract the contents of the `Sonic 2 files` folder to your `Sonic-2-Clone-Driver-v2` folder.
+Go inside this new folder, and then into the `extra` folder inside that. There you'll find the folder `Sonic 2 files`, which contains a set of files specifically for Sonic 2. This includes music, sound effects, and various settings. Simply extract the contents of the `Sonic 2 files` folder to your `sound` folder.
 
 # Inserting the new driver
 Open `s2.asm` - here, we'll begin integrating the driver into your hack.
@@ -23,20 +23,19 @@ Before the `StartOfRom` label, replace this...
 
 	; >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 	; Sonic 2 Clone Driver v2
-	PlaySound2 = SMPS_QueueSound3 ; A small compatibility shim. Will be removed in later versions of the driver.
-		include "Sonic-2-Clone-Driver-v2/Definitions.asm"
+		include "sound/Sonic-2-Clone-Driver-v2/Definitions.asm"
 
 This will define the macros, music/sound IDs, and other stuff.
 
 Next we'll be replacing the user functions. Find `JmpTo_SoundDriverLoad`, and delete it, and every subroutine up to (and including), `PlaySoundLocal`. In its place, insert this:
 
-		include "Sonic-2-Clone-Driver-v2/engine/Functions.asm"
+		include "sound/Sonic-2-Clone-Driver-v2/engine/Functions.asm"
 
 Finally, we'll replace the sound driver itself, along with all of its music and sound effects. Go to `SoundDriverLoad`, and delete everything from there up until `Mus_Continue` and its `finishBank` macro. Next, find the line `cnop -Size_of_SEGA_sound, $8000`, and delete everything from there to `Sound70`, again, including its `finishBank` macro.
 
 Where all that code used to be, insert this:
 
-		include "Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
+		include "sound/Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
 
 
 # Making the game use the new driver
