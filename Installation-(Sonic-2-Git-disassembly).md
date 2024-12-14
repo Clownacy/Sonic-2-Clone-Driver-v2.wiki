@@ -207,7 +207,7 @@ The last line is in `OptionScreen_Choices`:
 
 Replace it with this:
 
-		dc.l ($FF<<24)
+		dc.l ($100-1)<<24
 
 ## Level Select
 
