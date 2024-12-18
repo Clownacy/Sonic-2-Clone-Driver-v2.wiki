@@ -2,7 +2,6 @@
 To start, we'll be removing the old sound driver's files:
 
 Begin by deleting the following:
-- The `sound` folder
 - The `s2.sounddriver.asm` file
 
 Download the source code zip file from [here](https://github.com/Clownacy/Sonic-2-Clone-Driver-v2/archive/refs/heads/master.zip), extract the `Sonic-2-Clone-Driver-v2-XXXX` folder in it, rename it to `Sonic-2-Clone-Driver-v2`, and move it to your disassembly's `sound` folder.
