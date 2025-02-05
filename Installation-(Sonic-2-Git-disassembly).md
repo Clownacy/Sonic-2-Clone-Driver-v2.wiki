@@ -76,7 +76,7 @@ Finally, we'll be removing the old sound driver relay system. Find `sndDriverInp
 
 Now, we'll remove some sound ID constants leftover from the old sound driver, and give our new driver some RAM.
 
-Open `s2.constants.asm`, and find the line `; Music IDs`. From there, delete everything up to (and including) `MusID_Unpause`.
+Open `s2.constants.asm`, and find the line `; Music IDs`. From there, delete everything up to (but not including) `2P VS results screens`.
 
 Now all that's left is to give the driver some RAM. As of now, it requires $395 bytes of RAM. Sonic 2 has $500 bytes of RAM leftover from Sonic 1's sound driver, which should do nicely. Find it, and place the label `Clone_Driver_RAM` before it.
 
