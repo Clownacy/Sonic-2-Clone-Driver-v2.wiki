@@ -61,7 +61,7 @@ v_snddriver_ram:	SMPS_RAM		; sound driver state
 ...to this:
 ```asm
 v_snddriver_ram:	SMPS_RAM		; sound driver state
-			ds.b	$1BB		; unused
+			ds.b	$600-SMPS_RAM.len		; unused
 ```
 
 # `_inc/PauseGame.asm`
